@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="tf-bootstrap" name="Terraform state bootstrap">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="aws" value="AWS Account / Region (var.region)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="760" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="bucket" value="S3 Bucket: Terraform state&#xa;(aws_s3_bucket.state)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F3E6;strokeColor=#3F8624;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="500" y="120" width="340" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="state" value="&lt;stack&gt;/terraform.tfstate&#xa;&lt;stack&gt;/terraform.tfstate.tflock" style="shape=document;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3F8624;" vertex="1" parent="1">
+          <mxGeometry x="540" y="170" width="260" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ver" value="Versioning&#xa;(Enabled)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="330" y="330" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="enc" value="Encryption&#xa;SSE-S3 or SSE-KMS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="330" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="pab" value="Public Access Block&#xa;(all 4 = true)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="670" y="330" width="150" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="life" value="Lifecycle&#xa;expire noncurrent versions,&#xa;abort stale multipart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="840" y="330" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="own" value="Ownership Controls&#xa;BucketOwnerEnforced" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="415" y="430" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="pol" value="Bucket Policy&#xa;Deny non-TLS (aws:SecureTransport)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="620" y="430" width="230" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="boot" value="terraform/bootstrap&#xa;(local state, run once)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="60" y="130" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="stacks" value="Other Terraform stacks&#xa;backend &quot;s3&quot; {&#xa;use_lockfile = true }" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="60" y="230" width="190" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="No DynamoDB: locking uses S3 native lock file (Terraform &gt;= 1.11)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="360" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="creates" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="boot" target="bucket">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="read/write state + lock (TLS)" style="endArrow=classic;startArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="stacks" target="bucket">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="ver"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="enc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="pab"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="life"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="own"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=none;html=1;dashed=1;" edge="1" parent="1" source="bucket" target="pol"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
