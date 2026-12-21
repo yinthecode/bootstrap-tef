@@ -1,7 +1,7 @@
 variable "region" {
   description = "AWS region for the state bucket."
   type        = string
-  default     = "ap-southeast-2"
+  default     = "us-east-1"
 }
 
 variable "bucket_name" {
@@ -30,12 +30,6 @@ variable "kms_key_arn" {
   description = "Optional KMS key ARN for SSE-KMS. When null, SSE-S3 (AES256) is used."
   type        = string
   default     = null
-}
-
-variable "force_destroy" {
-  description = "Allow destroying the bucket while it still contains objects."
-  type        = bool
-  default     = false
 }
 
 variable "tags" {

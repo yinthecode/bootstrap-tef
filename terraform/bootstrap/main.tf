@@ -1,6 +1,5 @@
 resource "aws_s3_bucket" "state" {
-  bucket        = var.bucket_name
-  force_destroy = var.force_destroy
+  bucket = var.bucket_name
 }
 
 resource "aws_s3_bucket_versioning" "state" {
